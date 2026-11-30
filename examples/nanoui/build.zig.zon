@@ -1,0 +1,13 @@
+.{
+    .name = .nanoui,
+    .version = "0.0.1",
+    .dependencies = .{
+        .nanoui = .{
+            .url = "https://github.com/justrach/nanoui/archive/refs/tags/v0.14.13.zip",
+            .hash = "nanoui-0.14.13-we0KMYBiZwDUWsln0omuafR20TJoXw46X5GZmFoxamJk",
+        },
+    },
+    .minimum_zig_version = "0.17.1",
+    .paths = .{""},
+    .fingerprint = 0xd93ac916de1d2463,
+}
