@@ -6,6 +6,11 @@
             .url = "https://github.com/justrach/nanoui/archive/refs/tags/v0.14.13.zip",
             .hash = "nanoui-0.14.13-we0KMYBiZwDUWsln0omuafR20TJoXw46X5GZmFoxamJk",
         },
+        .macos_sdk = .{
+            .url = "https://github.com/mitchellh/zig-build-macos-sdk/archive/a4ea24f105902111633c6ae9f888b676ac5e36df.tar.gz",
+            .hash = "N-V-__8AAG0-dAOcye43JFbtpStxz5rnfcxwf6Qsn51omWtb",
+            .lazy = true,
+        },
     },
     .minimum_zig_version = "0.17.1",
     .paths = .{""},
