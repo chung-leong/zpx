@@ -20,4 +20,12 @@ final class NanoUITest extends ExtensionTestCase
         )
         OUTPUT, implode(PHP_EOL, $lines));
     }
+
+    public function testWebView(): void
+    {
+        $lines = $this->runTest("nanoui", "webview.php");
+        $this->assertStringContainsString(<<<OUTPUT
+        exit
+        OUTPUT, implode(PHP_EOL, $lines));
+    }
 }

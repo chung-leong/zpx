@@ -133,7 +133,6 @@ pub fn @"call main"(_: *@This(), allocator: std.mem.Allocator, args: struct {
     mode: []const u8,
     options: []const []const u8,
 } {
-    // create instance of std.process.Init
     var arena: std.heap.ArenaAllocator = .init(php.allocator);
     defer arena.deinit();
     var threaded_io: std.Io.Threaded = .init(php.allocator, .{});
@@ -196,4 +195,52 @@ pub fn @"call main"(_: *@This(), allocator: std.mem.Allocator, args: struct {
             break :init list;
         },
     };
+}
+
+pub fn @"call webview"(_: *@This()) !void {
+    var arena: std.heap.ArenaAllocator = .init(php.allocator);
+    defer arena.deinit();
+    var threaded_io: std.Io.Threaded = .init(php.allocator, .{});
+    const environ: std.process.Environ = .empty;
+    var env_map = try environ.createMap(php.allocator);
+    defer env_map.deinit();
+    const init: std.process.Init = .{
+        .minimal = .{
+            .environ = environ,
+            .args = .{ .vector = &.{} },
+        },
+        .arena = &arena,
+        .gpa = php.allocator,
+        .io = threaded_io.io(),
+        .environ_map = &env_map,
+        .preopens = .empty,
+    };
+
+    const app = try nanoui.App.create(init, .{
+        .name = "Form Example",
+        .quit_on_last_window_closed = true,
+    });
+    defer app.destroy();
+
+    const assets = [_]nanoui.Asset{
+        .{
+            .path = "/index.html",
+            .data =
+            \\<html>
+            \\<body>
+            \\  <h1>It works!</h1>
+            \\</body>
+            \\</html>
+            ,
+        },
+    };
+    _ = try app.newWindow(.{
+        .title = "Hello",
+        .width = 400,
+        .height = 440,
+        .content = .{
+            .page = .{ .url = "/", .assets = &assets },
+        },
+    });
+    try app.run();
 }
